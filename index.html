@@ -8,7 +8,6 @@
 <style>
   :root {
     --deep-navy: #0A1628;
-    --navy: #0F1F3A;
     --navy-mid: #1A3052;
     --gold: #C9993A;
     --gold-bright: #DDB04A;
@@ -31,37 +30,42 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  @page { size: A4 portrait; margin: 0; }
+  @page { size: 210mm 297mm; margin: 0; }
 
   html, body {
     width: 210mm;
-    min-height: 297mm;
+    height: 297mm;
     margin: 0 auto;
     background: var(--cream);
     font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
     color: var(--text-body);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    overflow: hidden;
   }
 
   .page {
     width: 210mm;
-    min-height: 297mm;
-    position: relative;
+    height: 297mm;
     overflow: hidden;
     background: var(--cream);
+    display: flex;
+    flex-direction: column;
   }
 
   /* ═══════════════════════════════════════════
-     HERO — Clean, just branding, BIG text
+     HERO — 36% of page
      ═══════════════════════════════════════════ */
   .hero {
     background: var(--deep-navy);
-    padding: 22mm 18mm 20mm;
+    padding: 15mm 16mm 14mm;
     position: relative;
     overflow: hidden;
     text-align: center;
+    flex: 0 0 36%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero::before {
@@ -69,56 +73,52 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,153,58,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 80% 100%, rgba(26,138,125,0.06) 0%, transparent 60%);
+      radial-gradient(ellipse 70% 60% at 50% 20%, rgba(201,153,58,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 85% 90%, rgba(26,138,125,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 40% at 15% 80%, rgba(201,153,58,0.04) 0%, transparent 60%);
   }
 
   .hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    opacity: 0.035;
+    opacity: 0.03;
     background-image:
-      repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(201,153,58,0.5) 19px, rgba(201,153,58,0.5) 20px),
-      repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(201,153,58,0.5) 19px, rgba(201,153,58,0.5) 20px),
-      repeating-linear-gradient(45deg, transparent, transparent 27px, rgba(201,153,58,0.3) 27px, rgba(201,153,58,0.3) 28px),
-      repeating-linear-gradient(-45deg, transparent, transparent 27px, rgba(201,153,58,0.3) 27px, rgba(201,153,58,0.3) 28px);
+      repeating-linear-gradient(0deg, transparent, transparent 22px, rgba(201,153,58,0.4) 22px, rgba(201,153,58,0.4) 23px),
+      repeating-linear-gradient(90deg, transparent, transparent 22px, rgba(201,153,58,0.4) 22px, rgba(201,153,58,0.4) 23px),
+      repeating-linear-gradient(45deg, transparent, transparent 30px, rgba(201,153,58,0.25) 30px, rgba(201,153,58,0.25) 31px),
+      repeating-linear-gradient(-45deg, transparent, transparent 30px, rgba(201,153,58,0.25) 30px, rgba(201,153,58,0.25) 31px);
   }
 
-  .hero-content {
-    position: relative;
-    z-index: 1;
-  }
+  .hero-content { position: relative; z-index: 1; width: 100%; }
 
   .launch-badge {
     display: inline-block;
     background: var(--gold);
     color: var(--deep-navy);
-    font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
-    font-size: 11pt;
-    letter-spacing: 2.2px;
+    font-size: 9pt;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
-    padding: 7px 28px;
-    border-radius: 28px;
-    margin-bottom: 18px;
+    padding: 6px 24px;
+    border-radius: 24px;
+    margin-bottom: 14px;
   }
 
   .crescent-icon {
     display: block;
-    margin: 0 auto 12px;
-    width: 52px;
-    height: 52px;
+    margin: 0 auto 8px;
+    width: 42px;
+    height: 42px;
   }
 
   .hero h1 {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 800;
     color: #FFFFFF;
-    font-size: 54pt;
-    letter-spacing: -0.5px;
+    font-size: 48pt;
     line-height: 1.0;
-    margin-bottom: 4px;
+    margin-bottom: 0;
   }
 
   .hero h1 .strivers {
@@ -126,189 +126,148 @@
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
     color: var(--gold);
-    font-size: 32pt;
-    letter-spacing: 16px;
+    font-size: 28pt;
+    letter-spacing: 10px;
     text-transform: uppercase;
-    margin-top: 6px;
+    margin-top: 5px;
   }
 
   .hero-divider {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    margin: 16px 0;
+    gap: 14px;
+    margin: 14px 0;
   }
 
-  .hero-divider .line {
-    width: 80px;
-    height: 1px;
-    background: var(--gold);
-    opacity: 0.4;
-  }
-
-  .hero-divider .diamond {
-    width: 8px;
-    height: 8px;
-    background: var(--gold);
-    transform: rotate(45deg);
-    opacity: 0.7;
-  }
+  .hero-divider .line { width: 70px; height: 1px; background: var(--gold); opacity: 0.35; }
+  .hero-divider .diamond { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); opacity: 0.6; }
 
   .hero-tagline {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     color: var(--gold-pale);
-    font-size: 18pt;
+    font-size: 16pt;
     font-weight: 400;
-    line-height: 1.35;
-    margin-bottom: 8px;
+    line-height: 1.4;
+    margin-bottom: 6px;
   }
 
   .hero-subtitle {
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 400;
-    color: rgba(255,255,255,0.5);
-    font-size: 12pt;
+    color: rgba(255,255,255,0.45);
+    font-size: 10.5pt;
     letter-spacing: 0.8px;
   }
 
   /* ═══════════════════════════════════════════
-     CONTENT — White background area
+     CONTENT — 64% of page
      ═══════════════════════════════════════════ */
   .content {
-    padding: 9mm 14mm 5mm;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 7mm 10mm 0;
+    gap: 6px;
   }
 
-  /* ─── Problem / Solution Grid ─── */
+  /* ─── Problem / Solution ─── */
   .ps-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 8px;
   }
 
   .ps-card {
-    border-radius: 10px;
-    padding: 13px 15px;
+    border-radius: 9px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
   }
 
-  .ps-card.problem {
-    background: linear-gradient(135deg, #FFF5F5, #FFF0EE);
-    border: 1px solid #F0D8D4;
-  }
-
-  .ps-card.solution {
-    background: linear-gradient(135deg, #F0FBF6, #EEFAF5);
-    border: 1px solid #C8E8D8;
-  }
+  .ps-card.problem { background: linear-gradient(145deg, #FFF6F5, #FFF0ED); border: 1px solid #EEDBD6; }
+  .ps-card.solution { background: linear-gradient(145deg, #F2FCF7, #EDFAF4); border: 1px solid #C5E6D5; }
 
   .ps-card-label {
-    font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
-    font-size: 8pt;
+    font-size: 6.5pt;
     letter-spacing: 2.2px;
     text-transform: uppercase;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .ps-card.problem .ps-card-label { color: var(--accent-red); }
   .ps-card.solution .ps-card-label { color: var(--accent-green); }
 
-  .ps-card-label .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
-
+  .ps-card-label .dot { width: 5px; height: 5px; border-radius: 50%; }
   .ps-card.problem .dot { background: var(--accent-red); }
   .ps-card.solution .dot { background: var(--accent-green); }
 
   .ps-card h3 {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: 13pt;
+    font-size: 11.5pt;
     color: var(--text-dark);
     margin-bottom: 7px;
     line-height: 1.3;
   }
 
-  .ps-card h3 em {
-    font-style: italic;
-    color: var(--teal);
-  }
+  .ps-card h3 em { font-style: italic; color: var(--teal); }
+
+  .ps-points { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 
   .ps-point {
     display: flex;
     align-items: flex-start;
     gap: 6px;
-    margin-bottom: 5px;
-    font-size: 8.5pt;
+    font-size: 7.5pt;
     line-height: 1.55;
     color: var(--text-mid);
   }
 
-  .ps-point .icon {
-    flex-shrink: 0;
-    font-weight: 700;
-    font-size: 9pt;
-    margin-top: 0px;
-  }
+  .ps-point .icon { flex-shrink: 0; font-weight: 700; font-size: 7.5pt; margin-top: 1px; }
+  .ps-card.problem .ps-point .icon { color: var(--accent-red); opacity: 0.5; }
+  .ps-card.solution .ps-point .icon { color: var(--accent-green); opacity: 0.75; }
+  .ps-point strong { color: var(--text-body); font-weight: 600; }
 
-  .ps-card.problem .ps-point .icon { color: var(--accent-red); opacity: 0.55; }
-  .ps-card.solution .ps-point .icon { color: var(--accent-green); opacity: 0.8; }
+  /* ─── Features ─── */
+  .features-block { }
 
-  .ps-point strong {
-    color: var(--text-body);
-    font-weight: 600;
-  }
-
-  /* ─── Section Header ─── */
   .section-label {
-    font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
-    font-size: 8pt;
+    font-size: 6.5pt;
     letter-spacing: 2.5px;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .section-title {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: 17pt;
+    font-size: 14pt;
     color: var(--text-dark);
     line-height: 1.25;
-    margin-bottom: 9px;
+    margin-bottom: 7px;
   }
 
-  .section-title em {
-    font-style: italic;
-    color: var(--teal);
-  }
-
-  /* ─── Features Grid ─── */
-  .features-header {
-    margin-top: 2px;
-    margin-bottom: 6px;
-  }
+  .section-title em { font-style: italic; color: var(--teal); }
 
   .features-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-    margin-bottom: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
   }
 
   .feature-card {
     background: var(--card-bg);
     border: 1px solid var(--border-light);
-    border-radius: 8px;
-    padding: 9px 10px;
+    border-radius: 6px;
+    padding: 7px 8px 7px 10px;
     position: relative;
     overflow: hidden;
   }
@@ -317,8 +276,7 @@
     content: '';
     position: absolute;
     left: 0; top: 0; bottom: 0;
-    width: 3.5px;
-    border-radius: 3px 0 0 3px;
+    width: 3px;
   }
 
   .feature-card:nth-child(1)::before { background: var(--teal); }
@@ -334,166 +292,160 @@
   .feature-card:nth-child(11)::before { background: var(--gold-bright); }
   .feature-card:nth-child(12)::before { background: var(--accent-green); }
 
-  .feature-icon {
-    font-size: 13pt;
-    margin-bottom: 2px;
-    display: block;
-    line-height: 1;
-  }
-
   .feature-card h4 {
-    font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
-    font-size: 8.5pt;
+    font-size: 7pt;
     color: var(--text-dark);
     margin-bottom: 1px;
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .feature-card p {
-    font-size: 7pt;
+    font-size: 5.8pt;
     color: var(--text-light);
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   /* ─── CTA ─── */
   .cta-section {
     background: var(--deep-navy);
-    border-radius: 12px;
-    padding: 14px 24px;
+    border-radius: 10px;
+    padding: 14px 24px 16px;
     text-align: center;
     position: relative;
     overflow: hidden;
+    margin-top: auto;
   }
 
   .cta-section::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(201,153,58,0.08), transparent 60%);
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 100%, rgba(201,153,58,0.06), transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 0%, rgba(26,138,125,0.04), transparent 50%);
   }
 
   .cta-inner { position: relative; z-index: 1; }
 
-  .cta-section h3 {
+  .cta-headline {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    font-size: 16pt;
+    font-size: 15pt;
     color: #FFFFFF;
-    margin-bottom: 4px;
+    margin-bottom: 10px;
     line-height: 1.3;
   }
 
-  .cta-section h3 em {
-    font-style: italic;
-    color: var(--gold-light);
+  .cta-headline em { font-style: italic; color: var(--gold-light); }
+
+  .cta-url-block {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,153,58,0.2);
+    border-radius: 12px;
+    padding: 12px 28px 10px;
+    display: inline-block;
+    margin-bottom: 10px;
   }
 
-  .cta-btn {
-    display: inline-block;
-    background: var(--gold);
-    color: var(--deep-navy);
+  .cta-url {
     font-family: 'Source Sans 3', sans-serif;
     font-weight: 700;
-    font-size: 12pt;
-    padding: 9px 38px;
-    border-radius: 28px;
-    text-decoration: none;
-    margin: 8px 0 6px;
+    font-size: 24pt;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    display: block;
+    line-height: 1.1;
   }
 
-  .cta-details {
+  .cta-url-sub {
     font-size: 8pt;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
   }
 
-  .cta-details span { margin: 0 5px; opacity: 0.4; }
+  .cta-install {
+    font-size: 9pt;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .cta-install strong {
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+  }
 
   .cta-trust {
     display: flex;
     justify-content: center;
-    gap: 14px;
-    margin-top: 8px;
+    flex-wrap: wrap;
+    gap: 6px 8px;
   }
 
   .trust-pill {
-    font-family: 'Source Sans 3', sans-serif;
     font-weight: 600;
-    font-size: 7pt;
-    letter-spacing: 1px;
+    font-size: 6.5pt;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    padding: 3px 12px;
+    padding: 4px 12px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+
+  .trust-pill.gold {
+    border-color: rgba(201,153,58,0.3);
+    color: var(--gold-light);
   }
 
   /* ─── Footer ─── */
   .page-footer {
     text-align: center;
-    padding: 8px 0 5px;
+    padding: 5px 10mm 4mm;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--cream);
   }
 
   .page-footer .love {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
-    font-size: 8.5pt;
+    font-size: 7.5pt;
     color: var(--text-light);
-    margin-bottom: 2px;
   }
 
-  .page-footer .brand {
-    font-family: 'Source Sans 3', sans-serif;
-    font-weight: 700;
-    font-size: 7pt;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    display: block;
-    margin-bottom: 6px;
-  }
+  .footer-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border-light); }
 
-  .contact-line {
-    display: inline-block;
-    background: var(--card-bg);
-    border: 1px solid var(--border-light);
-    border-radius: 20px;
-    padding: 5px 20px;
-    font-size: 8.5pt;
-    color: var(--text-mid);
-  }
-
-  .contact-line a {
-    color: var(--teal);
-    font-weight: 600;
-    text-decoration: none;
-  }
+  .contact-line { font-size: 7.5pt; color: var(--text-mid); }
+  .contact-line a { color: var(--teal); font-weight: 600; text-decoration: none; }
 
   /* ═══════════════════════════════════════════ */
   @media print {
-    html, body { width: 210mm; height: 297mm; margin: 0; padding: 0; }
+    html, body { width: 210mm; height: 297mm; margin: 0; padding: 0; overflow: hidden; }
     .page { width: 210mm; height: 297mm; page-break-after: always; overflow: hidden; }
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
 
   @media screen {
-    body { background: #E8E4DA; padding: 20px 0; }
+    html, body { overflow: visible; }
+    body { background: #DDD9D0; padding: 24px 0; }
     .page {
       margin: 0 auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.1);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 8px 30px rgba(0,0,0,0.12);
     }
-    .hero-content, .content > * {
-      animation: fadeUp 0.6s ease both;
-    }
-    .content > *:nth-child(1) { animation-delay: 0.15s; }
-    .content > *:nth-child(2) { animation-delay: 0.25s; }
-    .content > *:nth-child(3) { animation-delay: 0.3s; }
-    .content > *:nth-child(4) { animation-delay: 0.35s; }
-    .content > *:nth-child(5) { animation-delay: 0.4s; }
-    .content > *:nth-child(6) { animation-delay: 0.45s; }
-    .content > *:nth-child(7) { animation-delay: 0.5s; }
+    .hero-content { animation: fadeUp 0.5s ease both; }
+    .content > * { animation: fadeUp 0.5s ease both; }
+    .content > *:nth-child(1) { animation-delay: 0.1s; }
+    .content > *:nth-child(2) { animation-delay: 0.18s; }
+    .content > *:nth-child(3) { animation-delay: 0.24s; }
+    .content > *:nth-child(4) { animation-delay: 0.3s; }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
   }
@@ -503,7 +455,7 @@
 
 <div class="page">
 
-  <!-- ════════════ HERO — Big clean branding only ════════════ -->
+  <!-- ════════════ HERO ════════════ -->
   <header class="hero">
     <div class="hero-content">
       <div class="launch-badge">New App Launch &nbsp;·&nbsp; Ramadan 2026</div>
@@ -519,7 +471,7 @@
 
       <h1>
         Ramadan
-        <span class="strivers">Strivers</span>
+        <span class="strivers">Strivers.com</span>
       </h1>
 
       <div class="hero-divider">
@@ -533,151 +485,147 @@
     </div>
   </header>
 
-  <!-- ════════════ CONTENT — Problem / Solution / Features ════════════ -->
+  <!-- ════════════ CONTENT ════════════ -->
   <main class="content">
 
-    <!-- Problem + Solution side by side -->
+    <!-- Problem + Solution -->
     <div class="ps-grid">
-
       <div class="ps-card problem">
         <div class="ps-card-label"><span class="dot"></span> The Problem</div>
         <h3>Good intentions.<br>No system to follow through.</h3>
-        <div class="ps-point">
-          <span class="icon">✕</span>
-          <span>Every Ramadan starts with <strong>"this year will be different"</strong> — but by Week 2, the motivation fades and deeds slip.</span>
-        </div>
-        <div class="ps-point">
-          <span class="icon">✕</span>
-          <span>You forget if you prayed Duha yesterday. You lose count of Quran pages. You meant to give charity daily.</span>
-        </div>
-        <div class="ps-point">
-          <span class="icon">✕</span>
-          <span>The Last 10 Nights arrive and you haven't built the habits to make the most of them.</span>
-        </div>
-        <div class="ps-point">
-          <span class="icon">✕</span>
-          <span>30 days end with the same uncertain feeling: <strong>"Did I really make the most of it?"</strong></span>
+        <div class="ps-points">
+          <div class="ps-point">
+            <span class="icon">✕</span>
+            <span>Every Ramadan starts with <strong>"this year will be different"</strong> — but by Week 2, the motivation fades and deeds slip.</span>
+          </div>
+          <div class="ps-point">
+            <span class="icon">✕</span>
+            <span>You forget if you prayed Duha yesterday. You lose count of Quran pages. You meant to give charity daily.</span>
+          </div>
+          <div class="ps-point">
+            <span class="icon">✕</span>
+            <span>The Last 10 Nights arrive and you haven't built the habits to make the most of them.</span>
+          </div>
+          <div class="ps-point">
+            <span class="icon">✕</span>
+            <span>30 days end with the same uncertain feeling: <strong>"Did I really make the most of it?"</strong></span>
+          </div>
         </div>
       </div>
 
       <div class="ps-card solution">
         <div class="ps-card-label"><span class="dot"></span> The Solution</div>
         <h3>Ramadan Strivers turns intention into <em>visible progress.</em></h3>
-        <div class="ps-point">
-          <span class="icon">✓</span>
-          <span><strong>60+ daily deeds</strong> across Salah, Quran, Character, Charity & Avoidance — every act, one tap away.</span>
-        </div>
-        <div class="ps-point">
-          <span class="icon">✓</span>
-          <span><strong>Streaks, badges & heatmaps</strong> that make consistency visible — see the compound effect of daily actions.</span>
-        </div>
-        <div class="ps-point">
-          <span class="icon">✓</span>
-          <span><strong>Laylatul Qadr countdown</strong> with odd-night highlighting, special duas & reminders — arrive ready.</span>
-        </div>
-        <div class="ps-point">
-          <span class="icon">✓</span>
-          <span><strong>Printable PDF report</strong> — clear proof of your entire journey and the growth you made.</span>
+        <div class="ps-points">
+          <div class="ps-point">
+            <span class="icon">✓</span>
+            <span><strong>60+ daily deeds</strong> across Salah, Quran, Character, Charity & Avoidance — every act of worship, one tap away.</span>
+          </div>
+          <div class="ps-point">
+            <span class="icon">✓</span>
+            <span><strong>Streaks, badges & heatmaps</strong> that make consistency visible — see the compound effect of daily actions.</span>
+          </div>
+          <div class="ps-point">
+            <span class="icon">✓</span>
+            <span><strong>Laylatul Qadr countdown</strong> with odd-night highlighting, special duas & reminders — arrive at the Last 10 Nights ready.</span>
+          </div>
+          <div class="ps-point">
+            <span class="icon">✓</span>
+            <span><strong>Printable PDF report</strong> at the end — clear proof of your entire Ramadan journey and the growth you made.</span>
+          </div>
         </div>
       </div>
-
     </div>
 
     <!-- Features -->
-    <div class="features-header">
+    <div class="features-block">
       <div class="section-label">Everything You Need</div>
       <div class="section-title">One app. <em>Every deed.</em> Entire Ramadan.</div>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card">
-        <span class="feature-icon">📋</span>
-        <h4>60+ Daily Deeds</h4>
-        <p>Salah, Quran, Character, Charity, Avoidance & Abu Bakr Challenge</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">📖</span>
-        <h4>Quran Completion</h4>
-        <p>604-page tracker with Juz progress, pace calculator & reading log</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🔥</span>
-        <h4>4 Live Streaks</h4>
-        <p>Fajr Masjid, Isha Masjid, Quran & Sadaqah — watch consistency grow</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🏅</span>
-        <h4>12 Badges</h4>
-        <p>Fajr Warrior, Tahajjud Master, Quran Lover, Champion & more</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🌙</span>
-        <h4>Laylatul Qadr Mode</h4>
-        <p>Countdown from Day 15, odd-night alerts, special duas & reminders</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">📊</span>
-        <h4>Charts & Analytics</h4>
-        <p>Heatmap, daily trend, Ramadan thirds, per-deed & category tracking</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🌸</span>
-        <h4>Sisters' Toggle</h4>
-        <p>Cycle support with auto-recalculation — still reach 100%</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🤲</span>
-        <h4>30 Daily Hadiths</h4>
-        <p>Authentic hadith with source references for every single day</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">🌗</span>
-        <h4>Dark & Light Mode</h4>
-        <p>Beautiful on any device, day or night</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">📄</span>
-        <h4>PDF Export</h4>
-        <p>Printable summary of your entire Ramadan journey</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">⭐</span>
-        <h4>Abu Bakr Challenge</h4>
-        <p>Fast, funeral, feed someone & visit the sick — all in one day</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon">👨‍👩‍👧‍👦</span>
-        <h4>Kids & Family</h4>
-        <p>Simple tap interface, fun badges, streaks & printable Eid reports</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h4>📋 60+ Daily Deeds</h4>
+          <p>Salah, Quran, Character, Charity, Avoidance & Abu Bakr Challenge</p>
+        </div>
+        <div class="feature-card">
+          <h4>📖 Quran Completion</h4>
+          <p>604-page tracker with Juz progress, pace calculator & reading log</p>
+        </div>
+        <div class="feature-card">
+          <h4>🔥 4 Live Streaks</h4>
+          <p>Fajr Masjid, Isha Masjid, Quran & Sadaqah — watch consistency grow</p>
+        </div>
+        <div class="feature-card">
+          <h4>🏅 12 Badges</h4>
+          <p>Fajr Warrior, Tahajjud Master, Quran Lover, Champion & more</p>
+        </div>
+        <div class="feature-card">
+          <h4>🌙 Laylatul Qadr Mode</h4>
+          <p>Countdown from Day 15, odd-night alerts, special duas & reminders</p>
+        </div>
+        <div class="feature-card">
+          <h4>📊 Charts & Analytics</h4>
+          <p>Heatmap, daily trend, Ramadan thirds, per-deed & category tracking</p>
+        </div>
+        <div class="feature-card">
+          <h4>🌸 Sisters' Toggle</h4>
+          <p>Cycle support with auto-recalculation — still reach 100%</p>
+        </div>
+        <div class="feature-card">
+          <h4>🤲 30 Daily Hadiths</h4>
+          <p>Authentic hadith with source references for every single day</p>
+        </div>
+        <div class="feature-card">
+          <h4>🌗 Dark & Light Mode</h4>
+          <p>Beautiful on any device, day or night</p>
+        </div>
+        <div class="feature-card">
+          <h4>📄 PDF Export</h4>
+          <p>Printable summary of your entire Ramadan journey</p>
+        </div>
+        <div class="feature-card">
+          <h4>⭐ Abu Bakr Challenge</h4>
+          <p>Fast, funeral, feed someone & visit the sick — all in one day</p>
+        </div>
+        <div class="feature-card">
+          <h4>👨‍👩‍👧‍👦 Kids & Family</h4>
+          <p>Simple tap interface, badges, streaks & printable Eid reports</p>
+        </div>
       </div>
     </div>
 
     <!-- CTA -->
     <div class="cta-section">
       <div class="cta-inner">
-        <h3>This Ramadan, don't just <em>intend</em> — <em>track it.</em></h3>
-        <div class="cta-btn">Start Your Journey</div>
-        <div class="cta-details">
-          Free <span>·</span> Works on any device <span>·</span> Add to Home Screen <span>·</span> Export your data
+        <h3 class="cta-headline">This Ramadan, don't just <em>intend</em> — <em>track it.</em></h3>
+
+        <div class="cta-url-block">
+          <span class="cta-url">RamadanStrivers.com</span>
+          <p class="cta-url-sub">Open on your phone to get started</p>
         </div>
+
+        <p class="cta-install">
+          Available on <strong>Android</strong> and <strong>iOS</strong> — visit the site and tap <strong>"Add to Home Screen"</strong> when the popup appears.
+        </p>
+
         <div class="cta-trust">
+          <span class="trust-pill">Free</span>
+          <span class="trust-pill">No Download</span>
           <span class="trust-pill">No Accounts</span>
-          <span class="trust-pill">No Servers</span>
           <span class="trust-pill">No Ads</span>
           <span class="trust-pill">100% Offline</span>
+          <span class="trust-pill gold">Revert Friendly</span>
+          <span class="trust-pill gold">Kids Friendly</span>
         </div>
       </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="page-footer">
-      <p class="love">Built with love for the Ummah</p>
-      <div class="contact-line">
-        For changes or suggestions &nbsp;→&nbsp; <a href="mailto:m.farhan.bava@gmail.com">m.farhan.bava@gmail.com</a>
-      </div>
-    </footer>
-
   </main>
+
+  <!-- ════════════ FOOTER ════════════ -->
+  <footer class="page-footer">
+    <p class="love">Built with love for the Ummah</p>
+    <span class="footer-dot"></span>
+    <p class="contact-line">For changes or suggestions → <a href="mailto:m.farhan.bava@gmail.com">m.farhan.bava@gmail.com</a></p>
+  </footer>
 
 </div>
 
